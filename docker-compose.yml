@@ -1,0 +1,55 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: trailbuddy
+      POSTGRES_USER: trailbuddy
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-trailbuddy}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trailbuddy -d trailbuddy"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Optional: `docker compose --profile app up --build`
+  backend:
+    profiles: ["app"]
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/trailbuddy
+      DB_USER: trailbuddy
+      DB_PASSWORD: ${DB_PASSWORD:-trailbuddy}
+      JWT_SECRET: ${JWT_SECRET:-}
+      FLYWAY_LOCATIONS: ${FLYWAY_LOCATIONS:-classpath:db/migration,classpath:db/seed}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      WEATHER_MODE: ${WEATHER_MODE:-live}
+      OVERPASS_MODE: ${OVERPASS_MODE:-live}
+      ELEVATION_MODE: ${ELEVATION_MODE:-live}
+      GEOCODING_MODE: ${GEOCODING_MODE:-live}
+      HTTP_USER_AGENT: ${HTTP_USER_AGENT:-hiking-app/1.0}
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - uploads:/data/uploads
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    profiles: ["app"]
+    build: ./frontend
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  db-data:
+  uploads:

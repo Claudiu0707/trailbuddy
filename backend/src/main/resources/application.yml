@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: trailbuddy
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/trailbuddy}
+    username: ${DB_USER:trailbuddy}
+    password: ${DB_PASSWORD:trailbuddy}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_batch_fetch_size: 50
+        jdbc.time_zone: UTC
+  flyway:
+    # Drop ",classpath:db/seed" to start without demo data.
+    locations: ${FLYWAY_LOCATIONS:classpath:db/migration,classpath:db/seed}
+    ignore-migration-patterns: "*:future,repeatable:missing"
+  servlet:
+    multipart:
+      max-file-size: 8MB
+      max-request-size: 9MB
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: false
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+
+trailbuddy:
+  jwt:
+    # At least 32 bytes. Empty = random per start (sessions end on restart).
+    secret: ${JWT_SECRET:}
+    ttl: 8h
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173}
+  upload-dir: ${UPLOAD_DIR:uploads}
+  admin:
+    username: ${ADMIN_USERNAME:}
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  # "live" calls the public service; "mock" is deterministic and offline.
+  integrations:
+    user-agent: ${HTTP_USER_AGENT:hiking-app/1.0}
+    weather-mode: ${WEATHER_MODE:live}
+    overpass-mode: ${OVERPASS_MODE:live}
+    elevation-mode: ${ELEVATION_MODE:live}
+    geocoding-mode: ${GEOCODING_MODE:live}
+    weather-url: https://api.open-meteo.com/v1/forecast
+    elevation-url: https://api.open-meteo.com/v1/elevation
+    overpass-url: https://overpass-api.de/api/interpreter
+    geocoding-url: https://nominatim.openstreetmap.org/search
+  jobs:
+    enabled: true
+    post-retention: 30d
+    resolved-report-retention: 7d

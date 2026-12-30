@@ -1,0 +1,5 @@
+package ro.trailbuddy.entity;
+
+public enum NotificationType {
+    FOLLOW_REQUEST, FOLLOW_ACCEPTED, ADVENTURE_INVITE, PARTICIPATION_ACCEPTED, WEATHER_WARNING, MODERATION_UPDATE
+}

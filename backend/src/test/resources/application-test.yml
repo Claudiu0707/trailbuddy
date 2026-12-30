@@ -1,0 +1,15 @@
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/seed
+
+trailbuddy:
+  jwt:
+    secret: test-secret-test-secret-test-secret-42
+  upload-dir: target/test-uploads
+  integrations:
+    weather-mode: mock
+    overpass-mode: mock
+    elevation-mode: mock
+    geocoding-mode: mock
+  jobs:
+    enabled: false

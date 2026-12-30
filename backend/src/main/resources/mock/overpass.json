@@ -1,0 +1,17 @@
+{
+  "version": 0.6,
+  "elements": [
+    {"type": "relation", "id": 900000001,
+     "tags": {"type": "route", "route": "hiking", "name": "Demo: Cota 1400 - Cota 2000", "sac_scale": "mountain_hiking", "osmc:symbol": "yellow:white:yellow_stripe"},
+     "members": [
+       {"type": "way", "ref": 1, "role": "", "geometry": [{"lat": 45.3560, "lon": 25.5280}, {"lat": 45.3575, "lon": 25.5215}]},
+       {"type": "way", "ref": 2, "role": "", "geometry": [{"lat": 45.3590, "lon": 25.5090}, {"lat": 45.3583, "lon": 25.5150}, {"lat": 45.3575, "lon": 25.5215}]}
+     ]},
+    {"type": "relation", "id": 900000002,
+     "tags": {"type": "route", "route": "hiking", "name": "Demo: Valea Sâmbetei", "sac_scale": "demanding_mountain_hiking", "osmc:symbol": "red:white:red_triangle"},
+     "members": [
+       {"type": "way", "ref": 3, "role": "", "geometry": [{"lat": 45.6950, "lon": 24.7950}, {"lat": 45.6700, "lon": 24.7920}, {"lat": 45.6400, "lon": 24.7900}]}
+     ]},
+    {"type": "relation", "id": 900000003, "tags": {"type": "route", "route": "hiking", "name": "Demo: no geometry"}, "members": []}
+  ]
+}
